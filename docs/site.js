@@ -122,6 +122,25 @@ navigator.serviceWorker?.getRegistrations().then((regs) => regs.forEach((r) => r
 })();
 
 /* ---------- starea antrenării (cifre reale din status.json) ---------- */
+function duel(base, ours) {
+  if (!base) return;
+  const tests = [["arc", "Întrebări grilă"], ["gsm8k", "Probleme de matematică"], ["code", "Programare în Python"]];
+  $("duel-rows").replaceChildren(...tests.filter(([key]) => base[key] !== undefined).map(([key, label]) => {
+    const tr = document.createElement("tr"), name = document.createElement("th");
+    name.scope = "row"; name.textContent = label; tr.append(name);
+    for (const side of [base, ours]) {
+      const td = document.createElement("td");
+      const value = side?.[key];
+      td.textContent = value === undefined ? "în antrenare" : `${nf.format(value)}%`;
+      if (value === undefined) td.className = "wait";
+      else td.style.setProperty("--p", `${value}%`);
+      tr.append(td);
+    }
+    return tr;
+  }));
+  $("duel").hidden = false;
+}
+
 function chart(points) {
   const svg = $("chart"), NS = "http://www.w3.org/2000/svg";
   const add = (tag, attrs) => { const el = document.createElementNS(NS, tag); for (const k in attrs) el.setAttribute(k, attrs[k]); svg.append(el); return el; };
@@ -165,6 +184,7 @@ fetch("status.json", { cache: "no-store" })
     $("f-eta").textContent = ready ? "gata" : s.eta;
     $("f-updated").textContent = when;
     chart(s.loss || []);
+    duel(s.base, s.rogpt);
     if (ready && s.download) {
       const button = $("dl");
       button.disabled = false;

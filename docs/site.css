@@ -92,3 +92,16 @@ footer { margin-top: clamp(90px, 13vw, 170px); padding: 28px 0 40px; border-top:
 .guess span { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: .93rem; }
 @media (max-width: 760px) { .toy { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 @media (prefers-reduced-motion: reduce) { .guess i { transition: none; } }
+
+.duel { margin-top: 40px; max-width: 720px; }
+.duel[hidden] { display: none; }
+.duel .small { margin-top: 4px; }
+.duel table { width: 100%; margin-top: 16px; border-collapse: collapse; table-layout: fixed; }
+.duel th, .duel td { padding: 12px 10px 12px 0; text-align: left; border-bottom: 1.5px solid var(--rule); vertical-align: top; }
+.duel thead th { font-size: .93rem; font-weight: 400; color: var(--ink-2); }
+.duel tbody th { font-weight: 550; }
+.duel thead th:first-child { width: 42%; }
+.duel td { font-size: 1.35rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.duel td:not(.wait)::after { content: ""; display: block; height: 6px; margin-top: 6px; width: var(--p); border-radius: 6px; background: var(--pen); }
+.duel td.wait { font-size: .93rem; font-weight: 400; color: var(--ink-2); padding-top: 18px; }
+@media (max-width: 520px) { .duel th, .duel td { font-size: .95rem; } .duel td { font-size: 1.15rem; } .duel td.wait { font-size: .83rem; } }
