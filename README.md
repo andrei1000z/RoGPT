@@ -1,31 +1,30 @@
 # RoGPT
 
-Un model de limbă mic (vreo 110 milioane de parametri), antrenat de la zero doar pe română, care rulează direct în browser.
+Un model care învață românește: pornește de la [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) și e antrenat în plus pe română. Când e gata, rulează local, pe calculatorul tău.
 
-**Încearcă-l:** https://andrei1000z.github.io/RoGPT/
+**Site:** https://andrei1000z.github.io/RoGPT/
 
-Modelul se descarcă o dată, apoi rulează pe dispozitivul tău (WebGPU sau procesor) și merge și fără internet. Fiind mic, scrie românește, dar greșește și inventează des.
+**Stadiu:** în antrenare.
 
-## Cum e făcut
+## Cum se face
 
-- Arhitectură de tip LLaMA scrisă de la zero (`rogpt/model.py`): 12 straturi, lățime 768, context de 1024 de tokeni, vocabular propriu de 32.000.
-- Antrenat cu Muon și AdamW pe două plăci T4 gratuite de pe Kaggle.
-- Apoi învățat să converseze (`sft.py`) și comprimat pentru web (`export_web.py`).
+1. Model de pornire: Gemma 4 E4B (vreo 4,5 miliarde de parametri, licență Apache 2.0).
+2. Antrenare QLoRA cu [Unsloth](https://github.com/unslothai/unsloth) pe exemple în română, vreo 17 ore pe o placă T4 de pe Kaggle, în două reprize.
+3. Test în fața modelului original: întrebări grilă, probleme de matematică și cod, în română. Se publică doar dacă iese mai bun.
+4. Export GGUF (Q4) pentru rulare locală cu llama.cpp, cu interfața din `docs/chat/`.
 
-| Fișier | Ce face |
+## Fișiere
+
+| Unde | Ce e |
 |---|---|
-| `prepare_data.py` | descarcă textele, le curăță, antrenează tokenizerul |
-| `train.py` | antrenarea de bază, reluabilă între sesiuni |
-| `run.sh` | se rulează pe Kaggle, cu rezultatul rulării anterioare atașat |
-| `docs/` | site-ul |
+| `finetune/data.py` | strânge exemplele în română |
+| `finetune/train.py` | antrenarea, reluabilă între sesiuni |
+| `finetune/eval.py`, `finetune/checks.py` | testul înainte și după |
+| `finetune/export.py` | exportul GGUF |
+| `finetune/run.sh` | se rulează pe Kaggle; a doua oară, cu rezultatul primei rulări atașat |
+| `docs/` | site-ul și interfața de chat |
+| `arhiva/de-la-zero/` | prima încercare: un model mic antrenat de la zero |
 
-## Datele
+## Datele și licențele
 
-| Sursă | Licență |
-|---|---|
-| [Wikipedia în română](https://huggingface.co/datasets/omarkamali/wikipedia-monthly) | CC BY-SA 4.0 |
-| [Wikisource în română](https://huggingface.co/datasets/wikimedia/wikisource) | CC BY-SA 4.0 |
-| [FineWeb2, partea română](https://huggingface.co/datasets/HuggingFaceFW/fineweb-2) | ODC-By 1.0 |
-| Conversații din [OpenLLM-Ro](https://huggingface.co/OpenLLM-Ro) | CC BY-NC 4.0 |
-
-Din cauza datelor de conversație, modelul antrenat e doar pentru folosire necomercială.
+Exemplele vin din seturile [OpenLLM-Ro](https://huggingface.co/OpenLLM-Ro), cu licență CC BY-NC 4.0, așa că modelul antrenat e doar pentru folosire necomercială. Gemma 4 e publicat de Google cu licență Apache 2.0.

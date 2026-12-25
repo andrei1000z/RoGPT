@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Chat cu RoGPT</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <aside id="side" aria-label="Conversații">
+    <div class="side-top">
+      <a class="mark" href="../">RoGPT</a>
+      <button class="close" id="side-close" type="button">Închide</button>
+    </div>
+    <button class="btn btn-line" id="new" type="button">Conversație nouă</button>
+    <ul id="list"></ul>
+    <p class="note">Conversațiile rămân doar în acest browser.</p>
+  </aside>
+  <div class="shade" id="shade"></div>
+
+  <main>
+    <header>
+      <button class="open" id="side-open" type="button" aria-controls="side" aria-expanded="false">Conversații</button>
+      <a class="mark" href="../">RoGPT</a>
+      <p class="state" id="state">Se caută modelul…</p>
+    </header>
+    <div class="scroll" id="scroll">
+      <div class="column">
+        <div class="empty" id="empty">
+          <h1 id="empty-title">Cu ce te ajut?</h1>
+          <p id="empty-text"></p>
+          <div class="bar" id="bar" hidden><i></i></div>
+          <div class="ideas" id="ideas"></div>
+        </div>
+        <ol id="log" aria-live="polite"></ol>
+      </div>
+    </div>
+    <form id="form" class="column">
+      <fieldset class="modes">
+        <legend>Stilul răspunsului</legend>
+        <label><input type="radio" name="mode" value="1.0"><span>Creativ</span></label>
+        <label><input type="radio" name="mode" value="0.7" checked><span>Echilibrat</span></label>
+        <label><input type="radio" name="mode" value="0.2"><span>Precis</span></label>
+      </fieldset>
+      <div class="box">
+        <textarea id="input" rows="1" aria-label="Mesajul tău" placeholder="Scrie un mesaj" disabled></textarea>
+        <button class="btn btn-solid" id="send" type="submit" disabled>Trimite</button>
+      </div>
+      <p class="note">RoGPT poate greși. Verifică lucrurile importante.</p>
+    </form>
+  </main>
+  <script src="markdown.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

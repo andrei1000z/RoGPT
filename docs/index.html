@@ -1,61 +1,140 @@
 <!doctype html>
 <html lang="ro">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>RoGPT: model românesc care rulează în browser</title>
-<meta name="description" content="Un model de limbă mic, antrenat de la zero doar pe română. Rulează pe dispozitivul tău, fără server.">
-<meta name="theme-color" content="#0f1420">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoGPT, un model care învață românește</title>
+  <meta name="description" content="RoGPT pornește de la Gemma 4 și e antrenat în plus pe română. În antrenare acum.">
+  <meta property="og:title" content="RoGPT, un model care învață românește">
+  <meta property="og:description" content="Pornește de la Gemma 4 și e antrenat în plus pe română. În antrenare acum.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="chat/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="chat/base.css">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header>
-  <div class="brand"><span class="logo">ro</span><div><h1>RoGPT</h1><p id="tagline">Antrenat de la zero, doar pe română</p></div></div>
-  <div class="actions">
-    <button id="pwa" class="ghost" hidden>Adaugă aplicația</button>
-    <button id="clear" class="ghost" hidden>Chat nou</button>
-  </div>
-</header>
-
-<main>
-  <section id="setup" class="card">
-    <h2 id="setup-title">Se verifică modelul…</h2>
-    <p id="setup-text"></p>
-    <button id="install" class="primary" hidden>Instalează modelul</button>
-    <div id="progress" hidden><div class="bar"><i id="fill"></i></div><small id="progress-text"></small></div>
-    <ul class="facts">
-      <li>Se descarcă o singură dată, apoi merge și fără internet.</li>
-      <li>Ce scrii rămâne pe dispozitivul tău: nu există server.</li>
-      <li>E un model mic. Scrie frumos românește, dar greșește și inventează des. Nu te baza pe el pentru informații.</li>
-    </ul>
-  </section>
-
-  <section id="app" hidden>
-    <nav class="tabs" role="tablist">
-      <button role="tab" id="tab-chat" aria-selected="true">Conversație</button>
-      <button role="tab" id="tab-text" aria-selected="false">Continuă textul</button>
+  <header class="nav">
+    <a class="mark" href="#top">RoGPT</a>
+    <nav aria-label="Secțiuni">
+      <a href="#antrenare">Antrenarea</a>
+      <a href="#cum">Cum e făcut</a>
+      <a href="#descarca">Descarcă</a>
     </nav>
-    <div id="log" aria-live="polite"></div>
-    <div id="chips"></div>
-    <form id="form">
-      <textarea id="input" rows="1" placeholder="Scrie-i ceva lui RoGPT…" aria-label="Mesajul tău"></textarea>
-      <button id="send" class="primary" type="submit">Trimite</button>
-      <button id="stop" class="ghost" type="button" hidden>Oprește</button>
-    </form>
-    <details>
-      <summary>Setări și detalii</summary>
-      <label>Creativitate <output id="temp-out">0.7</output><input id="temp" type="range" min="0.1" max="1.3" step="0.1" value="0.7"></label>
-      <label>Lungimea răspunsului <output id="len-out">200</output><input id="len" type="range" min="40" max="400" step="20" value="200"></label>
-      <p id="info"></p>
-      <button id="remove" class="ghost" type="button">Șterge modelul de pe dispozitiv</button>
-    </details>
-  </section>
-</main>
+    <a class="btn btn-line" href="chat/">Deschide interfața</a>
+  </header>
 
-<footer><a href="https://github.com/andrei1000z/RoGPT">Codul pe GitHub</a></footer>
-<script type="module" src="app.js"></script>
+  <main class="page" id="top">
+    <section class="hero">
+      <figure class="ink">
+        <canvas id="ink" role="img" aria-label="Litere românești scrise din linii de cerneală"></canvas>
+        <figcaption id="ink-word" aria-hidden="true"></figcaption>
+      </figure>
+      <h1>Un model care învață românește</h1>
+      <p class="lead">RoGPT pornește de la Gemma 4, modelul deschis de la Google, și e antrenat în plus pe română. Când e gata, îl descarci și rulează la tine pe calculator, fără cont și fără internet.</p>
+      <div class="now">
+        <p><span class="dot" aria-hidden="true"></span><strong id="now-title">În antrenare</strong> <span id="now-phase"></span></p>
+        <div class="bar" role="progressbar" aria-label="Progresul antrenării" aria-valuemin="0" aria-valuemax="100" id="bar"><i></i></div>
+        <p class="small" id="now-meta"></p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-solid" href="#antrenare">Vezi antrenarea</a>
+        <a class="btn btn-line" href="chat/">Deschide interfața</a>
+      </div>
+    </section>
+
+    <section id="antrenare">
+      <h2>Antrenarea, cu cifrele ei</h2>
+      <p class="intro">Pierderea arată cât de tare greșește modelul când ghicește cuvântul următor. Cu cât linia coboară, cu atât a învățat mai mult.</p>
+      <figure class="chart">
+        <svg id="chart" viewBox="0 0 800 320" preserveAspectRatio="none" role="img" aria-label="Graficul pierderii în timpul antrenării"></svg>
+        <p class="chart-empty" id="chart-empty"><span>Primele puncte apar aici după ce se termină testul de probă și testul modelului original.</span></p>
+        <figcaption id="chart-note"></figcaption>
+      </figure>
+      <dl class="facts">
+        <div><dt>Ore de antrenare</dt><dd id="f-hours">–</dd></div>
+        <div><dt>Exemple în română</dt><dd id="f-examples">–</dd></div>
+        <div><dt>Gata, estimativ</dt><dd id="f-eta">–</dd></div>
+        <div><dt>Actualizat</dt><dd id="f-updated">–</dd></div>
+      </dl>
+    </section>
+
+    <section id="ghiceste">
+      <h2>Cum ghicește un model</h2>
+      <p class="intro">Un model de limbaj face un singur lucru: ghicește ce urmează. Mai jos e unul minuscul, care a citit doar câteva paragrafe, chiar în pagina ta. Scrie ceva și vezi.</p>
+      <div class="toy">
+        <div class="pad">
+          <label for="toy-text">Textul tău</label>
+          <textarea id="toy-text" rows="3" spellcheck="false" autocomplete="off">Astăzi în </textarea>
+          <div class="toy-actions">
+            <button class="btn btn-solid" id="toy-write" type="button">Lasă-l să scrie</button>
+            <button class="another" id="toy-reset" type="button">Ia de la capăt</button>
+          </div>
+          <label class="temp" for="toy-temp">Îndrăzneală <input id="toy-temp" type="range" min="0.2" max="1.6" step="0.1" value="0.7"> <output id="toy-temp-out"></output></label>
+        </div>
+        <div>
+          <p class="guess-title">Ce crede că urmează</p>
+          <ol class="guess" id="toy-guess"></ol>
+        </div>
+      </div>
+      <p class="small">RoGPT face același lucru cu bucăți de cuvinte, după ce a citit enorm de mult text. Aici vezi doar ideea, la litere.</p>
+    </section>
+
+    <section id="cere">
+      <h2>Ce îi poți cere</h2>
+      <div class="ask">
+        <div class="ask-tabs" role="tablist" aria-label="Feluri de cereri">
+          <button role="tab" aria-selected="true" data-kind="chat">Conversație</button>
+          <button role="tab" aria-selected="false" data-kind="code">Cod</button>
+          <button role="tab" aria-selected="false" data-kind="math">Matematică</button>
+          <button role="tab" aria-selected="false" data-kind="story">Scris creativ</button>
+        </div>
+        <div class="sheet" role="tabpanel">
+          <p class="prompt"><span id="typed"></span><span class="caret" aria-hidden="true"></span></p>
+          <button class="another" id="another" type="button">Alt exemplu</button>
+        </div>
+      </div>
+      <p class="small">Acestea sunt cereri de exemplu. Răspunsurile reale ale modelului le punem aici după antrenare.</p>
+    </section>
+
+    <section id="cum">
+      <h2>Cum e făcut</h2>
+      <ol class="steps">
+        <li>
+          <h3>Pornește de la Gemma 4</h3>
+          <p>Varianta E4B, cu 4,5 miliarde de parametri, publicată de Google cu licență Apache 2.0. Știe deja să raționeze și să scrie cod.</p>
+        </li>
+        <li>
+          <h3>Învață din exemple în română</h3>
+          <p>Conversații, explicații lungi și probleme de matematică rezolvate pas cu pas, din seturile deschise OpenLLM-Ro.</p>
+        </li>
+        <li>
+          <h3>Se antrenează vreo 17 ore</h3>
+          <p>Pe o placă video NVIDIA T4 oferită gratuit de Kaggle, în două reprize.</p>
+        </li>
+        <li>
+          <h3>Dă un test în fața originalului</h3>
+          <p>Întrebări grilă, probleme și cod, în română. Îl publicăm doar dacă iese mai bun decât Gemma 4 neatins.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="descarca">
+      <h2>Descarcă RoGPT</h2>
+      <p class="intro" id="dl-text">Modelul e încă în antrenare. Aici va apărea aplicația pentru Windows: o pornești și chatul se deschide în browser.</p>
+      <div class="actions">
+        <button class="btn btn-solid" id="dl" disabled>Disponibil după antrenare</button>
+        <a class="btn btn-line" href="chat/">Vezi cum arată interfața</a>
+      </div>
+      <p class="small">Vei avea nevoie de Windows 10 sau 11, cam 8 GB de memorie RAM și câțiva GB liberi.</p>
+    </section>
+
+    <footer>
+      <p>RoGPT este un proiect necomercial al lui Andrei.</p>
+      <p>Se bazează pe Gemma 4 de la Google (Apache 2.0) și pe seturile de date OpenLLM-Ro (CC BY-NC 4.0).</p>
+      <p><a href="https://github.com/andrei1000z/RoGPT">Codul pe GitHub</a></p>
+    </footer>
+  </main>
+  <script src="site.js" defer></script>
+  <script src="toy.js" defer></script>
 </body>
 </html>

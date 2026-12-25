@@ -1,0 +1,32 @@
+@font-face { font-family: "Bricolage"; src: url(fonts/bricolage-grotesque-latin-opsz-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+300-301, U+303-304, U+308-309, U+323, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+20AC, U+2122, U+2212; }
+@font-face { font-family: "Bricolage"; src: url(fonts/bricolage-grotesque-latin-ext-opsz-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap;
+  unicode-range: U+100-17F, U+1A0-1B0, U+218-21B, U+2C7, U+2DD, U+1E80-1EF9, U+20A1-20BF; }
+@font-face { font-family: "JetBrains"; src: url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+0-FF, U+2000-206F, U+2190-2193, U+2212; }
+@font-face { font-family: "JetBrains"; src: url(fonts/jetbrains-mono-latin-ext-wght-normal.woff2) format("woff2"); font-weight: 100 800; font-display: swap; unicode-range: U+100-2AF; }
+
+:root {
+  --paper: #f6f8fd; --surface: #ffffff; --ink: #0d1b4c; --ink-2: #4c587c; --pen: #2746db;
+  --on-pen: #ffffff; --rule: #d8e0f4; --margin: #e2484f; --tint: #e9eefc;
+  --font: "Bricolage", system-ui, sans-serif; --mono: "JetBrains", ui-monospace, monospace;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0c1230; --surface: #141b3e; --ink: #e9edfc; --ink-2: #a2accf; --pen: #93a6ff; --on-pen: #0c1230; --rule: #27315f; --margin: #ff6f75; --tint: #1b2450; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--font); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--pen); outline-offset: 3px; }
+.mark { font-weight: 700; font-size: 1.375rem; letter-spacing: -.02em; text-decoration: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 22px; border-radius: 999px; font-weight: 600; text-decoration: none; transition: transform .2s var(--ease), background-color .2s, color .2s, border-color .2s; border: 1.5px solid transparent; }
+.btn:active { transform: scale(.97); }
+.btn-solid { background: var(--pen); color: var(--on-pen); }
+.btn-line { border-color: var(--rule); }
+.btn-line:hover { border-color: var(--pen); color: var(--pen); }
+.btn:disabled { background: var(--tint); color: var(--ink-2); }
