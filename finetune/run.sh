@@ -19,6 +19,7 @@ if [ -z "$previous" ]; then
 else
   echo "== antrenare, partea 2 =="
   python train.py --max-hours 8
+  python valloss.py --model /kaggle/working/rogpt-lora || echo "val loss nu s-a putut calcula"
   base=$(find /kaggle/input -name eval-baza.json | head -1)
   if python eval.py --model /kaggle/working/rogpt-lora --out /kaggle/working/eval-rogpt.json --compare "$base"; then
     python export.py --model /kaggle/working/rogpt-lora || echo "export eșuat; adaptorul e salvat, se poate exporta separat"

@@ -82,7 +82,7 @@ def rows_of(repo):
             yield from json.load(f) if array else (json.loads(line) for line in f if line.strip())
 
 
-def conversations(smoke=False, seed=7):
+def conversations(smoke=False, seed=7, holdout=None):
     rng = random.Random(seed)
     result = []
     for name, cap in SETS:
@@ -96,6 +96,8 @@ def conversations(smoke=False, seed=7):
                 break
         rng.shuffle(good)
         if cap:
+            if holdout is not None:  # rânduri care nu intră în antrenare, pentru val loss
+                holdout += good[cap:cap + 100]
             good = good[:cap]
         print(f"{name}: {len(good)} conversații din {seen}", flush=True)
         if not good:

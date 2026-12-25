@@ -101,8 +101,14 @@ def main():
     )
     tokenizer = get_chat_template(tokenizer, chat_template="gemma-4")
 
-    texts = [tokenizer.apply_chat_template(c, tokenize=False, add_generation_prompt=False).removeprefix("<bos>")
-             for c in conversations(args.smoke)]
+    def render(c):
+        return tokenizer.apply_chat_template(c, tokenize=False, add_generation_prompt=False).removeprefix("<bos>")
+
+    held = []
+    texts = [render(c) for c in conversations(args.smoke, holdout=held)]
+    os.makedirs(args.out, exist_ok=True)
+    with open(os.path.join(args.out, "holdout.json"), "w", encoding="utf-8") as f:
+        json.dump([render(c) for c in held], f, ensure_ascii=False)
     print(f"{len(texts)} exemple, {sum(map(len, texts)) / 1e6:.1f} M caractere", flush=True)
 
     ckpts = os.path.join(args.out, "checkpoints")
