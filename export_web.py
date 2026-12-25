@@ -4,6 +4,7 @@ import json
 import math
 import os
 import shutil
+import time
 
 import numpy as np
 import onnx
@@ -16,7 +17,7 @@ from onnxruntime.quantization.matmul_nbits_quantizer import MatMulNBitsQuantizer
 from rogpt.common import find_files
 from rogpt.model import Config, RoGPT, apply_rope, rope_cache
 
-CHUNK_BYTES = 90 * 1024 * 1024  # GitHub refuză fișiere peste 100 MB
+CHUNK_BYTES = int(os.environ.get("CHUNK_BYTES", 90 * 1024 * 1024))  # GitHub refuză fișiere peste 100 MB
 
 
 class Exportable(nn.Module):
@@ -209,11 +210,22 @@ def main():
         "generation_config.json": {"bos_token_id": 0, "eos_token_id": [0, 1], "pad_token_id": 0},
         "tokenizer_config.json": {"tokenizer_class": "PreTrainedTokenizerFast", "bos_token": "<|endoftext|>",
                                   "eos_token": "<|endoftext|>", "pad_token": "<|endoftext|>", "model_max_length": config.max_len},
-        "rogpt.json": {"params": model.num_params(), "base_tokens": ck.get("base_tokens", 0), "chunks": chunks, "report": report},
     }
+    # pe 4 biți dacă pierde sub 3% din calitate, altfel pe 8
+    dtype = "q4" if report["biti_4"] <= report["onnx_fp32"] * 1.03 else "q8"
+    model_name = "model_q4.onnx" if dtype == "q4" else "model_quantized.onnx"
+    wanted = [model_name] + [f"{model_name}_data" + (f"_{i}" if i else "") for i in range(chunks[model_name])]
+    files["config.json"]["transformers.js_config"] = {"use_external_data_format": {k: n for k, n in chunks.items() if n}}
     for name, content in files.items():
         with open(os.path.join(args.out, name), "w") as f:
             json.dump(content, f, indent=2)
+    listed = ["config.json", "generation_config.json", "tokenizer.json", "tokenizer_config.json"] + ["onnx/" + n for n in wanted]
+    info = {"version": time.strftime("%Y%m%d-%H%M"), "dtype": dtype, "params": model.num_params(),
+            "base_tokens": ck.get("base_tokens", 0), "report": report,
+            "files": [{"path": p, "bytes": os.path.getsize(os.path.join(args.out, p))} for p in listed]}
+    with open(os.path.join(args.out, "rogpt.json"), "w") as f:
+        json.dump(info, f, indent=2)
+    print("varianta aleasă:", dtype, "| de descărcat:", round(sum(x["bytes"] for x in info["files"]) / 1e6, 1), "MB")
     shutil.make_archive(os.path.join(os.path.dirname(args.out), "rogpt-web"), "zip", args.out)
 
 

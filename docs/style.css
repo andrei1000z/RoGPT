@@ -1,0 +1,52 @@
+:root {
+  --bg: #f4f5f8; --card: #ffffff; --ink: #141925; --muted: #5d667a; --line: #dfe2ea;
+  --blue: #1d4ed8; --yellow: #f5c518; --red: #c8102e; --mine: #1d4ed8; --mine-ink: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1420; --card: #171d2c; --ink: #e8ebf3; --muted: #9aa3b8; --line: #2a3246; --blue: #4f7cf7; --mine: #2f57c9; }
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; }
+body { display: flex; flex-direction: column; background: var(--bg); color: var(--ink); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+header, main, footer { width: 100%; max-width: 760px; margin: 0 auto; padding: 0 16px; }
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; font-weight: 800; color: #fff;
+  background: linear-gradient(90deg, var(--blue) 0 33%, var(--yellow) 33% 66%, var(--red) 66%); text-shadow: 0 1px 3px #0009; }
+h1 { font-size: 1.3rem; margin: 0; line-height: 1.2; }
+header p { margin: 0; color: var(--muted); font-size: .85rem; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+main { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+button { font: inherit; cursor: pointer; border-radius: 10px; padding: 9px 16px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+button:disabled { opacity: .5; cursor: default; }
+button.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 600; }
+button.ghost { background: transparent; }
+button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 2px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-top: 8px; }
+.card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.facts { color: var(--muted); padding-left: 20px; margin-bottom: 0; }
+.bar { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; margin: 6px 0; }
+.bar i { display: block; height: 100%; width: 0; background: var(--blue); transition: width .2s; }
+#app { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; padding-bottom: 6px; }
+.tabs { display: flex; gap: 6px; }
+.tabs button[aria-selected="true"] { border-color: var(--blue); color: var(--blue); font-weight: 600; }
+#log { flex: 1; min-height: 220px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 0; }
+.msg { max-width: 85%; padding: 10px 14px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.msg.user { align-self: flex-end; background: var(--mine); color: var(--mine-ink); border-bottom-right-radius: 4px; }
+.msg.bot { align-self: flex-start; background: var(--card); border: 1px solid var(--line); border-bottom-left-radius: 4px; }
+.msg.bot.doc { max-width: 100%; }
+.msg.bot mark { background: none; color: var(--muted); }
+.msg small { display: block; color: var(--muted); font-size: .75rem; margin-top: 4px; }
+.typing::after { content: "▍"; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+#chips { display: flex; flex-wrap: wrap; gap: 6px; }
+#chips button { font-size: .85rem; padding: 6px 12px; border-radius: 99px; }
+#form { display: flex; gap: 8px; align-items: flex-end; }
+textarea { flex: 1; resize: none; max-height: 160px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; }
+details { color: var(--muted); font-size: .9rem; }
+details label { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+details input[type="range"] { flex: 1; }
+footer { padding-top: 8px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); font-size: .8rem; text-align: center; }
+footer a { color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .typing::after { animation: none; } .bar i { transition: none; } }

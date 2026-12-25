@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RoGPT: model românesc care rulează în browser</title>
+<meta name="description" content="Un model de limbă mic, antrenat de la zero doar pe română. Rulează pe dispozitivul tău, fără server.">
+<meta name="theme-color" content="#0f1420">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">ro</span><div><h1>RoGPT</h1><p id="tagline">Antrenat de la zero, doar pe română</p></div></div>
+  <div class="actions">
+    <button id="pwa" class="ghost" hidden>Adaugă aplicația</button>
+    <button id="clear" class="ghost" hidden>Chat nou</button>
+  </div>
+</header>
+
+<main>
+  <section id="setup" class="card">
+    <h2 id="setup-title">Se verifică modelul…</h2>
+    <p id="setup-text"></p>
+    <button id="install" class="primary" hidden>Instalează modelul</button>
+    <div id="progress" hidden><div class="bar"><i id="fill"></i></div><small id="progress-text"></small></div>
+    <ul class="facts">
+      <li>Se descarcă o singură dată, apoi merge și fără internet.</li>
+      <li>Ce scrii rămâne pe dispozitivul tău: nu există server.</li>
+      <li>E un model mic. Scrie frumos românește, dar greșește și inventează des. Nu te baza pe el pentru informații.</li>
+    </ul>
+  </section>
+
+  <section id="app" hidden>
+    <nav class="tabs" role="tablist">
+      <button role="tab" id="tab-chat" aria-selected="true">Conversație</button>
+      <button role="tab" id="tab-text" aria-selected="false">Continuă textul</button>
+    </nav>
+    <div id="log" aria-live="polite"></div>
+    <div id="chips"></div>
+    <form id="form">
+      <textarea id="input" rows="1" placeholder="Scrie-i ceva lui RoGPT…" aria-label="Mesajul tău"></textarea>
+      <button id="send" class="primary" type="submit">Trimite</button>
+      <button id="stop" class="ghost" type="button" hidden>Oprește</button>
+    </form>
+    <details>
+      <summary>Setări și detalii</summary>
+      <label>Creativitate <output id="temp-out">0.7</output><input id="temp" type="range" min="0.1" max="1.3" step="0.1" value="0.7"></label>
+      <label>Lungimea răspunsului <output id="len-out">200</output><input id="len" type="range" min="40" max="400" step="20" value="200"></label>
+      <p id="info"></p>
+      <button id="remove" class="ghost" type="button">Șterge modelul de pe dispozitiv</button>
+    </details>
+  </section>
+</main>
+
+<footer><a href="https://github.com/andrei1000z/RoGPT">Codul pe GitHub</a></footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
