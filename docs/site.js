@@ -156,7 +156,8 @@ function chart(points) {
   const line = add("path", { class: "line", d });
   const [sx, sy] = points[points.length - 1];
   add("path", { class: "last", d: `M${px(sx)} ${py(sy)}h0.01` });
-  $("chart-note").textContent = `De la ${nf.format(points[0][1])} la ${nf.format(sy)}, în ${nf.format(sx)} pași.`;
+  const de = sx % 100 === 0 || sx % 100 >= 20 ? "de " : "";
+  $("chart-note").textContent = `De la ${nf.format(points[0][1])} la ${nf.format(sy)}, în ${nf.format(sx)} ${de}pași.`;
   if (reduced) return;
   line.style.clipPath = "inset(-10px 100% -10px 0)";
   new IntersectionObserver(([e], obs) => {

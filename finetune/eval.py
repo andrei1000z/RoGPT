@@ -82,9 +82,11 @@ def main():
         keys = ("arc", "gsm8k", "code")
         for k in keys:
             print(f"{k}: bază {base[k]:.1%} -> RoGPT {result[k]:.1%}")
-        # publicăm doar dacă nu a stricat nimic serios și media e mai bună
-        better = (all(result[k] >= base[k] - 0.03 for k in keys)
-                  and sum(result[k] for k in keys) > sum(base[k] for k in keys))
+        # publicăm doar dacă grilă + matematică ies mai bune și nimic nu s-a stricat serios
+        # (codul are doar 10 probleme, deci toleranța e de o problemă)
+        better = (result["arc"] >= base["arc"] - 0.03 and result["gsm8k"] >= base["gsm8k"] - 0.03
+                  and result["code"] >= base["code"] - 0.1 - 1e-9
+                  and result["arc"] + result["gsm8k"] > base["arc"] + base["gsm8k"])
         print("VERDICT:", "mai bun, îl publicăm" if better else "nu e mai bun decât baza")
         sys.exit(0 if better else 3)
 
