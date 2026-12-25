@@ -1,13 +1,42 @@
 {
-  "state": "training",
-  "phase": "antrenare, partea 1 din 2",
-  "updated": "2026-12-25T22:42:00+02:00",
-  "hoursDone": 0.45,
-  "hoursTotal": 17,
-  "examples": 153518,
-  "eta": "26 dec., seara",
-  "loss": [[25, 1.958], [50, 1.309], [75, 1.06], [100, 0.993]],
-  "base": { "arc": 84, "gsm8k": 64, "code": 100 },
-  "rogpt": null,
-  "download": null
+ "state": "training",
+ "phase": "antrenare, partea 1 din 2",
+ "updated": "2026-12-25T22:55:00+02:00",
+ "hoursDone": 0.73,
+ "hoursTotal": 17,
+ "examples": 153518,
+ "eta": "26 dec., seara",
+ "loss": [
+  [
+   25,
+   1.958
+  ],
+  [
+   50,
+   1.309
+  ],
+  [
+   75,
+   1.06
+  ],
+  [
+   100,
+   0.993
+  ],
+  [
+   150,
+   0.99
+  ],
+  [
+   175,
+   0.949
+  ]
+ ],
+ "base": {
+  "arc": 84,
+  "gsm8k": 64,
+  "code": 100
+ },
+ "rogpt": null,
+ "download": null
 }
