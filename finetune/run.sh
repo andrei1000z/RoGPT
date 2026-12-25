@@ -21,7 +21,7 @@ else
   python train.py --max-hours 8
   base=$(find /kaggle/input -name eval-baza.json | head -1)
   if python eval.py --model /kaggle/working/rogpt-lora --out /kaggle/working/eval-rogpt.json --compare "$base"; then
-    python export.py --model /kaggle/working/rogpt-lora
+    python export.py --model /kaggle/working/rogpt-lora || echo "export eșuat; adaptorul e salvat, se poate exporta separat"
   fi
 fi
 echo GATA
