@@ -15,7 +15,9 @@ from checks import CODE_TASKS, code_passes, number
 from train import BASE
 
 SAMPLES = ["Cine ești?", "Explică-mi pe scurt cum se formează curcubeul.",
-           "Scrie un mesaj politicos prin care cer o amânare pentru o temă.", "Care este capitala Franței?"]
+           "Scrie un mesaj politicos prin care cer o amânare pentru o temă.", "Care este capitala Franței?",
+           "Scrie o poezie scurtă despre iarnă în București.",
+           "Continuă povestea: În noaptea aceea, tramvaiul 41 n-a mai oprit în nicio stație."]
 
 
 def main():
@@ -23,7 +25,7 @@ def main():
     ap.add_argument("--model", default=BASE, help="modelul de bază sau folderul adaptorului")
     ap.add_argument("--out", required=True)
     ap.add_argument("--arc", type=int, default=400)
-    ap.add_argument("--gsm", type=int, default=150)
+    ap.add_argument("--gsm", type=int, default=100)
     ap.add_argument("--compare", help="rezultatele modelului de bază")
     args = ap.parse_args()
 
@@ -58,7 +60,7 @@ def main():
     print(f"grilă (ARC): {result['arc']:.1%} din {total}", flush=True)
 
     rows = load_dataset("OpenLLM-Ro/ro_gsm8k", split="test").select(range(args.gsm))
-    good = sum(number(reply(r["question"], 600)) == number(r["answer"].split("###")[-1]) for r in rows)
+    good = sum(number(reply(r["question"], 500)) == number(r["answer"].split("###")[-1]) for r in rows)
     result["gsm8k"] = good / len(rows)
     print(f"probleme de matematică: {result['gsm8k']:.1%} din {len(rows)}", flush=True)
 
