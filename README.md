@@ -4,7 +4,15 @@ Un model care învață românește: pornește de la [Gemma 4 E4B](https://huggi
 
 **Site:** https://andrei1000z.github.io/RoGPT/
 
-**Stadiu:** în antrenare.
+**Stadiu:** antrenat (17 ore pe o placă T4), acum în reglaj.
+
+| Test în română | Gemma 4 | RoGPT, prima variantă |
+|---|---|---|
+| Întrebări grilă (400) | 84,0% | 82,5% |
+| Probleme de matematică (100) | 64,0% | 72,0% |
+| Programare în Python (10) | 10/10 | 7/10 |
+
+Din cauza testului de cod, prima variantă nu se publică.
 
 ## Cum se face
 
@@ -21,6 +29,7 @@ Un model care învață românește: pornește de la [Gemma 4 E4B](https://huggi
 | `finetune/train.py` | antrenarea, reluabilă între sesiuni |
 | `finetune/eval.py`, `finetune/checks.py` | testul înainte și după |
 | `finetune/export.py` | exportul GGUF |
+| `finetune/regla.sh`, `finetune/scale.py` | reglajul de după antrenare: cât din adaptor se păstrează |
 | `finetune/run.sh` | se rulează pe Kaggle; a doua oară, cu rezultatul primei rulări atașat |
 | `docs/` | site-ul și interfața de chat |
 | `arhiva/de-la-zero/` | prima încercare: un model mic antrenat de la zero |

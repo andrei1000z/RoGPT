@@ -6,6 +6,13 @@ set -e
 cd "$(dirname "$0")"
 pip install -q -U unsloth trl datasets huggingface_hub 2>&1 | tail -3
 
+# valloss.json există doar după antrenarea completă: atunci facem reglajul, nu mai antrenăm
+if [ -n "$(find /kaggle/input -name valloss.json 2>/dev/null | head -1)" ]; then
+  bash regla.sh
+  echo GATA
+  exit 0
+fi
+
 previous=$(find /kaggle/input -type d -name 'checkpoint-*' 2>/dev/null | head -1)
 if [ -z "$previous" ]; then
   echo "== test de fum (antrenare, reluare, evaluare) =="

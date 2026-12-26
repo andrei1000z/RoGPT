@@ -1,11 +1,11 @@
 {
- "state": "training",
- "phase": "antrenare, partea 2 din 2",
- "updated": "2026-12-26T22:29:00+02:00",
- "hoursDone": 15.9,
+ "state": "tuning",
+ "phase": "",
+ "updated": "2026-12-27T01:00:00+02:00",
+ "hoursDone": 17,
  "hoursTotal": 17,
  "examples": 153518,
- "eta": "27 dec., noaptea",
+ "eta": "în reglaj",
  "loss": [
   [
    25,
@@ -100,8 +100,16 @@
    0.848
   ],
   [
-   4325,
-   0.848
+   4400,
+   0.844
+  ],
+  [
+   4600,
+   0.842
+  ],
+  [
+   4625,
+   0.895
   ]
  ],
  "base": {
@@ -109,6 +117,12 @@
   "gsm8k": 64,
   "code": 100
  },
- "rogpt": null,
- "download": null
+ "rogpt": {
+  "arc": 82.5,
+  "gsm8k": 72,
+  "code": 70
+ },
+ "download": null,
+ "title": "Antrenat, acum în reglaj",
+ "note": "Antrenarea s-a terminat. RoGPT e mai bun la română și matematică, dar mai slab la cod, așa că îl reglăm înainte de publicare."
 }

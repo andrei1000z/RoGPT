@@ -172,14 +172,14 @@ fetch("status.json", { cache: "no-store" })
   .then((r) => r.json())
   .then((s) => {
     const ready = s.state === "ready";
-    const percent = ready ? 100 : Math.min(99, Math.round((100 * s.hoursDone) / s.hoursTotal));
+    const percent = ready || s.state === "tuning" ? 100 : Math.min(99, Math.round((100 * s.hoursDone) / s.hoursTotal));
     document.body.classList.toggle("ready", ready);
-    $("now-title").textContent = ready ? "Gata de descărcat" : "În antrenare";
+    $("now-title").textContent = ready ? "Gata de descărcat" : s.title || "În antrenare";
     $("now-phase").textContent = s.phase ? `· ${s.phase}` : "";
     $("bar").setAttribute("aria-valuenow", percent);
     requestAnimationFrame(() => { $("bar").firstElementChild.style.width = `${Math.max(percent, 2)}%`; });
     const when = new Date(s.updated).toLocaleString("ro-RO", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Bucharest" });
-    $("now-meta").textContent = ready ? "" : `${percent}% din antrenare, după ultima verificare (${when}).`;
+    $("now-meta").textContent = ready ? "" : s.note || `${percent}% din antrenare, după ultima verificare (${when}).`;
     $("f-hours").textContent = `${nf.format(s.hoursDone)} din ${s.hoursTotal}`;
     $("f-examples").textContent = s.examples ? new Intl.NumberFormat("ro-RO").format(s.examples) : "se numără";
     $("f-eta").textContent = ready ? "gata" : s.eta;
