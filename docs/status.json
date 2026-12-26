@@ -1,11 +1,11 @@
 {
  "state": "training",
- "phase": "partea 1 gata, partea 2 în coadă",
- "updated": "2026-12-26T13:12:00+02:00",
- "hoursDone": 8.9,
+ "phase": "antrenare, partea 2 din 2",
+ "updated": "2026-12-26T15:41:00+02:00",
+ "hoursDone": 9.1,
  "hoursTotal": 17,
  "examples": 153518,
- "eta": "26–27 dec.",
+ "eta": "27 dec., noaptea",
  "loss": [
   [
    25,
@@ -58,6 +58,10 @@
   [
    2300,
    0.879
+  ],
+  [
+   2325,
+   0.872
   ]
  ],
  "base": {
