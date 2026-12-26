@@ -102,7 +102,8 @@ def main():
     tokenizer = get_chat_template(tokenizer, chat_template="gemma-4")
 
     def render(c):
-        return tokenizer.apply_chat_template(c, tokenize=False, add_generation_prompt=False).removeprefix("<bos>")
+        # <bos> rămâne: llama.cpp îl pune mereu la rulare, deci și antrenarea trebuie să-l vadă
+        return tokenizer.apply_chat_template(c, tokenize=False, add_generation_prompt=False)
 
     held = []
     texts = [render(c) for c in conversations(args.smoke, holdout=held)]

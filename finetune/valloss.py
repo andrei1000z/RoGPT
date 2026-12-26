@@ -11,7 +11,7 @@ START, END = "<|turn>model\n", "<turn|>"
 
 def pieces(text):
     """Textul unei conversații -> [(bucată, se_socotește)], se socotesc doar răspunsurile modelului."""
-    first, *rest = text.split(START)
+    first, *rest = text.removeprefix("<bos>").split(START)  # encode() pune singur <bos>
     out = [(first, False)]
     for part in rest:
         answer, end, after = part.partition(END)
