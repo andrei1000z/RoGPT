@@ -110,7 +110,8 @@ async function answer(text) {
       headers: { "Content-Type": "application/json" },
       signal: running.signal,
       body: JSON.stringify({
-        messages: history,
+        // identitatea nu s-a prins din antrenare, așa că o spunem la fiecare cerere
+        messages: [{ role: "system", content: "Te numești RoGPT. Ești un asistent care vorbește românește corect, cu diacritice, construit pe modelul deschis Gemma 4 de la Google și adaptat pentru română de Andrei." }, ...history],
         stream: true,
         temperature: Number(document.querySelector("input[name=mode]:checked").value),
         top_p: 0.95,
