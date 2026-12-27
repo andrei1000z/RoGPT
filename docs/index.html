@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RoGPT, un model care învață românește</title>
-  <meta name="description" content="RoGPT pornește de la Gemma 4 și e antrenat în plus pe română. În antrenare acum.">
+  <meta name="description" content="RoGPT pornește de la Gemma 4 și e antrenat în plus pe română. Antrenat și testat.">
   <meta property="og:title" content="RoGPT, un model care învață românește">
-  <meta property="og:description" content="Pornește de la Gemma 4 și e antrenat în plus pe română. În antrenare acum.">
+  <meta property="og:description" content="Pornește de la Gemma 4 și e antrenat în plus pe română. Antrenat și testat.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="chat/fonts/bricolage-grotesque-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="chat/base.css">
@@ -30,7 +30,7 @@
         <figcaption id="ink-word" aria-hidden="true"></figcaption>
       </figure>
       <h1>Un model care învață românește</h1>
-      <p class="lead">RoGPT pornește de la Gemma 4, modelul deschis de la Google, și e antrenat în plus pe română. Când e gata, îl descarci și rulează la tine pe calculator, fără cont și fără internet.</p>
+      <p class="lead">RoGPT pornește de la Gemma 4, modelul deschis de la Google, și e antrenat în plus pe română. Rulează la tine pe calculator, fără cont, iar după instalare și fără internet.</p>
       <div class="now">
         <p><span class="dot" aria-hidden="true"></span><strong id="now-title">În antrenare</strong> <span id="now-phase"></span></p>
         <div class="bar" role="progressbar" aria-label="Progresul antrenării" aria-valuemin="0" aria-valuemax="100" id="bar"><i></i></div>
@@ -51,7 +51,7 @@
         <figcaption id="chart-note"></figcaption>
       </figure>
       <div class="duel" id="duel" hidden>
-        <h3>Ce are de bătut</h3>
+        <h3>Rezultatele testelor</h3>
         <p class="small">Aceleași teste, în română, pentru Gemma 4 neatins și pentru RoGPT.</p>
         <table>
           <thead><tr><th scope="col">Test</th><th scope="col">Gemma 4</th><th scope="col">RoGPT</th></tr></thead>
@@ -61,7 +61,7 @@
       <dl class="facts">
         <div><dt>Ore de antrenare</dt><dd id="f-hours">–</dd></div>
         <div><dt>Exemple strânse în română</dt><dd id="f-examples">–</dd></div>
-        <div><dt>Gata, estimativ</dt><dd id="f-eta">–</dd></div>
+        <div><dt>Urmează</dt><dd id="f-eta">–</dd></div>
         <div><dt>Actualizat</dt><dd id="f-updated">–</dd></div>
       </dl>
     </section>
@@ -101,7 +101,7 @@
           <button class="another" id="another" type="button">Alt exemplu</button>
         </div>
       </div>
-      <p class="small">Acestea sunt cereri de exemplu. Răspunsurile reale ale modelului le punem aici după antrenare.</p>
+      <p class="small">Acestea sunt cereri de exemplu, nu răspunsuri ale modelului.</p>
     </section>
 
     <section id="cum">
@@ -128,12 +128,13 @@
 
     <section id="descarca">
       <h2>Descarcă RoGPT</h2>
-      <p class="intro" id="dl-text">Modelul e încă în antrenare. Aici va apărea aplicația pentru Windows: o pornești și chatul se deschide în browser.</p>
+      <p class="intro" id="dl-text">Aplicația pentru Windows e gata: o dezarhivezi, pornești porneste-rogpt.bat și chatul se deschide în browser. Modelul (5,3 GB) nu e încă public.</p>
       <div class="actions">
-        <button class="btn btn-solid" id="dl" disabled>Disponibil după antrenare</button>
+        <button class="btn btn-solid" id="dl" disabled>Modelul apare curând</button>
+        <a class="btn btn-line" href="RoGPT-Windows.zip" download>Aplicația fără model</a>
         <a class="btn btn-line" href="chat/">Vezi cum arată interfața</a>
       </div>
-      <p class="small">Vei avea nevoie de Windows 10 sau 11, cam 8 GB de memorie RAM și câțiva GB liberi.</p>
+      <p class="small">Vei avea nevoie de Windows 10 sau 11, cel puțin 8 GB de memorie RAM (ideal 16) și 6 GB liberi.</p>
     </section>
 
     <footer>

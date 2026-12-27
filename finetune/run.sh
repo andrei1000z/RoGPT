@@ -4,6 +4,14 @@
 # A doua oară (cu rezultatul primei rulări adăugat ca input): continuă, testează, exportă.
 set -e
 cd "$(dirname "$0")"
+# fișierul GGUF există deja: rămâne doar urcarea lui (merge și fără placă video)
+model=$(find /kaggle/input -iname '*q4_k_m.gguf' 2>/dev/null | head -1)
+if [ -n "$model" ]; then
+  python urca.py "$(dirname "$model")"
+  echo GATA
+  exit 0
+fi
+
 pip install -q -U unsloth trl datasets huggingface_hub 2>&1 | tail -3
 
 # valloss.json există doar după antrenarea completă: atunci facem reglajul, nu mai antrenăm

@@ -35,6 +35,7 @@ h3 { font-size: 1.35rem; line-height: 1.25; letter-spacing: -.012em; font-weight
 .chart .line { fill: none; stroke: var(--pen); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .chart .last { stroke: var(--margin); stroke-width: 11; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .chart-empty { position: absolute; inset: 0 0 32px; display: grid; place-content: center; justify-items: center; text-align: center; padding: 0 16px; color: var(--ink-2); }
+.chart-empty[hidden] { display: none; }
 .chart-empty span { max-width: 46ch; padding: 8px 14px; background: var(--paper); }
 .chart figcaption { margin-top: 12px; font-size: .93rem; color: var(--ink-2); min-height: 1.5em; }
 

@@ -4,15 +4,17 @@ Un model care învață românește: pornește de la [Gemma 4 E4B](https://huggi
 
 **Site:** https://andrei1000z.github.io/RoGPT/
 
-**Stadiu:** antrenat (17 ore pe o placă T4), acum în reglaj.
+**Stadiu:** antrenat (17 ore pe o placă T4) și testat. Modelul nu e încă public pentru descărcare.
 
-| Test în română | Gemma 4 | RoGPT, prima variantă |
+| Test în română | Gemma 4 | RoGPT |
 |---|---|---|
-| Întrebări grilă (400) | 84,0% | 82,5% |
-| Probleme de matematică (100) | 64,0% | 72,0% |
-| Programare în Python (10) | 10/10 | 7/10 |
+| Întrebări grilă (400) | 84,0% | 83,5% |
+| Probleme de matematică (100) | 64,0% | 77,0% |
+| Programare în Python (10) | 10/10 | 9/10 |
 
-Din cauza testului de cod, prima variantă nu se publică.
+Modelul antrenat cu totul ajungea doar la 7/10 la programare (traducea în română cuvinte din Python), așa că se păstrează 75% din ce a învățat. Tăria a fost aleasă pe aceleași teste, deci rezultatul e puțin optimist.
+
+Pe Windows: [RoGPT-Windows.zip](https://andrei1000z.github.io/RoGPT/RoGPT-Windows.zip), apoi `porneste-rogpt.bat`, cu fișierul modelului în același folder sau în Downloads.
 
 ## Cum se face
 
@@ -30,6 +32,8 @@ Din cauza testului de cod, prima variantă nu se publică.
 | `finetune/eval.py`, `finetune/checks.py` | testul înainte și după |
 | `finetune/export.py` | exportul GGUF |
 | `finetune/regla.sh`, `finetune/scale.py` | reglajul de după antrenare: cât din adaptor se păstrează |
+| `finetune/hf.py`, `finetune/urca.py` | urcarea modelului pe Hugging Face |
+| `app/` | pornirea pe Windows |
 | `finetune/run.sh` | se rulează pe Kaggle; a doua oară, cu rezultatul primei rulări atașat |
 | `docs/` | site-ul și interfața de chat |
 | `arhiva/de-la-zero/` | prima încercare: un model mic antrenat de la zero |

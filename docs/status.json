@@ -1,11 +1,11 @@
 {
- "state": "tuning",
+ "state": "tested",
  "phase": "",
- "updated": "2026-12-27T01:00:00+02:00",
+ "updated": "2026-12-27T04:15:12+02:00",
  "hoursDone": 17,
  "hoursTotal": 17,
  "examples": 153518,
- "eta": "în reglaj",
+ "eta": "descărcarea",
  "loss": [
   [
    25,
@@ -118,11 +118,12 @@
   "code": 100
  },
  "rogpt": {
-  "arc": 82.5,
-  "gsm8k": 72,
-  "code": 70
+  "arc": 83.5,
+  "gsm8k": 77,
+  "code": 90
  },
  "download": null,
- "title": "Antrenat, acum în reglaj",
- "note": "Antrenarea s-a terminat. RoGPT e mai bun la română și matematică, dar mai slab la cod, așa că îl reglăm înainte de publicare."
+ "title": "Antrenat și testat",
+ "note": "RoGPT a trecut testele. Modelul nu e încă public pentru descărcare.",
+ "model_url": null
 }

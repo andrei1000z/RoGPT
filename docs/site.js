@@ -172,7 +172,7 @@ fetch("status.json", { cache: "no-store" })
   .then((r) => r.json())
   .then((s) => {
     const ready = s.state === "ready";
-    const percent = ready || s.state === "tuning" ? 100 : Math.min(99, Math.round((100 * s.hoursDone) / s.hoursTotal));
+    const percent = s.state !== "training" ? 100 : Math.min(99, Math.round((100 * s.hoursDone) / s.hoursTotal));
     document.body.classList.toggle("ready", ready);
     $("now-title").textContent = ready ? "Gata de descărcat" : s.title || "În antrenare";
     $("now-phase").textContent = s.phase ? `· ${s.phase}` : "";
